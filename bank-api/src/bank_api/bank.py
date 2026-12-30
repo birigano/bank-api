@@ -1,8 +1,8 @@
-from account import BankAccount
+from .account import BankAccount
 from decimal import Decimal
-from transaction import TransactionType
-from exceptions import InvalidTransferError, AccountNotFoundError
-from helpers import _record_transaction
+from .transaction import TransactionType
+from .exceptions import InvalidTransferError, AccountNotFoundError
+from .helpers import _record_transaction
 
 class Bank:
 
@@ -36,13 +36,6 @@ class Bank:
                             TransactionType.DEPOSIT, 
                             amount
                             )
-        # transaction = Transaction(
-        #     transaction_type=TransactionType.DEPOSIT, 
-        #     amount=amount, 
-        #     balance_after=account.balance,
-        #     related_account_id= None
-        #     )
-        # account.record_transaction(transaction)
 
     def withdraw(self, account_id: int, amount: Decimal) -> None:
         account = self.get_account(account_id)
@@ -51,14 +44,6 @@ class Bank:
                             TransactionType.WITHDRAWAL,
                             amount 
                             )
-
-        # transaction = Transaction(
-        #     transaction_type=TransactionType.WITHDRAWAL, 
-        #     amount=amount, 
-        #     related_account_id= None,
-        #     balance_after=account.balance,
-        #     )
-        # account.record_transaction(transaction)
 
     def transfer(
         self,
@@ -87,21 +72,3 @@ class Bank:
             amount, 
             source_account.account_id
             )
-
-        # transaction_out = Transaction(
-        #     transaction_type=TransactionType.TRANSFER_OUT, 
-        #     amount=amount, 
-        #     balance_after=source_account.balance,
-        #     related_account_id=destination_account.account_id
-        #     )
-        # source_account.record_transaction(transaction_out)
-
-        # transaction_in = Transaction(
-        #     transaction_type=TransactionType.TRANSFER_IN, 
-        #     amount=amount, 
-        #     balance_after=destination_account.balance,
-        #     related_account_id=source_account.account_id
-        #     )
-        # destination_account.record_transaction(transaction_in)
-
-        

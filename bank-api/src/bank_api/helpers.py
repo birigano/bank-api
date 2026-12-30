@@ -1,5 +1,5 @@
-from account import BankAccount
-from transaction import TransactionType, Transaction
+from .account import BankAccount
+from .transaction import TransactionType, Transaction
 from decimal import Decimal
 
 def _record_transaction(

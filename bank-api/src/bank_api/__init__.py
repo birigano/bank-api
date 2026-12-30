@@ -1,10 +1,11 @@
-from bank import Bank
-from transaction import TransactionType
+from .bank import Bank
+from .transaction import TransactionType
 from decimal import Decimal
-from exceptions import BankError
+from .exceptions import BankError
 
 if __name__ == "__main__": 
-    bank_boston = Bank("Boston")
+    ...    
+"""    bank_boston = Bank("Boston")
     try:
         marselo = bank_boston.create_account("Marselo", Decimal("4500.00"))
         tito = bank_boston.create_account("Tito", Decimal ("1500.00"))
@@ -24,4 +25,4 @@ if __name__ == "__main__":
     print("\n")
     print(bank_boston.get_account(2).get_transactions())
     print("\n")
-    print(bank_boston.get_account(2).get_transactions_by_type(TransactionType.TRANSFER_IN))
+    print(bank_boston.get_account(2).get_transactions_by_type(TransactionType.TRANSFER_IN))"""

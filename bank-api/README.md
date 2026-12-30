@@ -20,3 +20,20 @@ File	    Responsibility
 account.py	Individual account operations
 bank.py	    Account management and transfers
 main.py	    User interaction and application entry point
+---
+uv run pytest tests/test_account.py -v
+
+-instalar pytest
+uv add --dev pytest
+uv run pytest --version
+
+-En el .toml agregar
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+-para correr los tests
+cd python-banco/bank-api
+uv run pytest 
+
+

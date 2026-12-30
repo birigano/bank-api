@@ -1,6 +1,6 @@
 from decimal import Decimal
-from exceptions import HolderNotFoundError, InvalidAmountError, InsufficientFundsError
-from transaction import Transaction, TransactionType
+from .exceptions import HolderNotFoundError, InvalidAmountError, InsufficientFundsError
+from .transaction import Transaction, TransactionType
 
 class BankAccount:
     _next_id = 1
